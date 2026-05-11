@@ -1,0 +1,62 @@
+﻿@model List<CapaEntidad.Carrito>
+@{
+    ViewData["Title"] = "Mi Carrito";
+    decimal total = Model.Sum(x => x.Subtotal);
+}
+
+<style>
+    .carrito-wrap { max-width:800px; margin:0 auto; }
+    .item-card { background:#fff; border-radius:14px; padding:1.2rem 1.5rem; margin-bottom:1rem; box-shadow:0 2px 12px rgba(0,0,0,.06); display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    .item-nombre { font-weight:600; color:#1a1a2e; }
+    .item-precio { color:#6b7280; font-size:.9rem; }
+    .item-subtotal { font-weight:700; color:#4f46e5; font-size:1.1rem; }
+    .btn-quitar { background:#fee2e2; color:#dc2626; border:none; border-radius:8px; padding:.4rem .9rem; cursor:pointer; font-weight:600; }
+    .resumen { background: linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; border-radius:16px; padding:1.5rem 2rem; margin-top:1.5rem; }
+    .btn-pedido { background:#fff; color:#4f46e5; border:none; border-radius:10px; padding:.8rem 2rem; font-weight:700; font-size:1rem; cursor:pointer; width:100%; margin-top:1rem; }
+    .btn-pedido:hover { background:#f0fdf4; }
+    .vacio { text-align:center; padding:4rem 1rem; color:#9ca3af; }
+</style>
+
+<div class="carrito-wrap">
+    <h2 class="mb-4 fw-bold" style="color:#1a1a2e">🛒 Mi Carrito</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="vacio">
+            <div style="font-size:4rem">🛍️</div>
+            <h4>Tu carrito está vacío</h4>
+            <a href="/Tienda" class="btn btn-primary mt-3">Ver catálogo</a>
+        </div>
+    }
+    else
+    {
+        foreach (var item in Model)
+        {
+            <div class="item-card">
+                <div>
+                    <div class="item-nombre">@item.NombreProducto</div>
+                    <div class="item-precio">@item.Cantidad x S/ @item.Precio.ToString("N2")</div>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="item-subtotal">S/ @item.Subtotal.ToString("N2")</span>
+                    <form asp-action="Eliminar" method="post">
+                        <input type="hidden" name="idCarrito" value="@item.IdCarrito"/>
+                        <button class="btn-quitar" type="submit">✕</button>
+                    </form>
+                </div>
+            </div>
+        }
+
+        <div class="resumen">
+            <div class="d-flex justify-content-between align-items-center">
+                <span style="font-size:1.1rem">Total a pagar:</span>
+                <span style="font-size:1.8rem; font-weight:700">S/ @total.ToString("N2")</span>
+            </div>
+            <form asp-action="ConfirmarPedido" method="post">
+                <button class="btn-pedido" type="submit">✅ Confirmar pedido</button>
+            </form>
+        </div>
+
+        <a href="/Tienda" class="btn btn-outline-secondary mt-3">← Seguir comprando</a>
+    }
+</div>

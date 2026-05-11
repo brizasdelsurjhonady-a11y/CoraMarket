@@ -1,0 +1,30 @@
+﻿@model List<CapaEntidad.Producto>
+
+<h2>Lista de Productos</h2>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Stock</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.IdProducto</td>
+                <td>@item.NombreProducto</td>
+                <td>S/. @item.Precio</td>
+                <td>@item.Stock</td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>

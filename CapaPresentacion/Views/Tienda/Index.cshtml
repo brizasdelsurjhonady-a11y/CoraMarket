@@ -1,0 +1,56 @@
+﻿@model List<CapaEntidad.Producto>
+@{
+    ViewData["Title"] = "Catálogo";
+}
+
+<style>
+    .catalogo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 1.5rem; }
+    .prod-card { border-radius: 16px; background: #fff; box-shadow: 0 2px 16px rgba(0,0,0,.08); overflow: hidden; transition: transform .2s; }
+    .prod-card:hover { transform: translateY(-4px); }
+    .prod-img { width:100%; height:180px; object-fit:cover; background:#f3f4f6; }
+    .prod-body { padding: 1rem; }
+    .prod-nombre { font-weight:600; font-size:1rem; color:#1a1a2e; margin-bottom:.25rem; }
+    .prod-categoria { font-size:.75rem; color:#6b7280; margin-bottom:.5rem; }
+    .prod-precio { font-size:1.2rem; font-weight:700; color:#4f46e5; margin-bottom:.75rem; }
+    .prod-desc { font-size:.85rem; color:#6b7280; margin-bottom:1rem; }
+    .btn-agregar { width:100%; background:#4f46e5; color:#fff; border:none; padding:.6rem; border-radius:8px; font-weight:600; cursor:pointer; transition:background .2s; }
+    .btn-agregar:hover { background:#3730a3; }
+    .qty-input { width:60px; border:1px solid #e5e7eb; border-radius:8px; padding:.4rem; text-align:center; margin-right:.5rem; }
+    .page-hero { background: linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; border-radius:16px; padding:2rem; margin-bottom:2rem; }
+    .carrito-btn { position:fixed; bottom:2rem; right:2rem; background:#4f46e5; color:#fff; border-radius:50px; padding:.75rem 1.5rem; font-weight:700; text-decoration:none; box-shadow:0 4px 20px rgba(79,70,229,.4); z-index:999; }
+</style>
+
+<div class="page-hero">
+    <h2 class="mb-1">🛍️ Catálogo CoraMarket</h2>
+    <p class="mb-0 opacity-75">Encuentra los mejores productos de tu región</p>
+</div>
+
+<div class="catalogo-grid">
+    @foreach (var p in Model)
+    {
+        <div class="prod-card">
+            @if (!string.IsNullOrEmpty(p.ImagenURL))
+            {
+                <img class="prod-img" src="@p.ImagenURL" alt="@p.NombreProducto" />
+            }
+            else
+            {
+                <div class="prod-img d-flex align-items-center justify-content-center text-muted" style="font-size:3rem;">🛒</div>
+            }
+            <div class="prod-body">
+                <div class="prod-nombre">@p.NombreProducto</div>
+                <div class="prod-categoria">📦 @p.NombreCategoria</div>
+                <div class="prod-precio">S/ @p.Precio.ToString("N2")</div>
+                <div class="prod-desc">@p.Descripcion</div>
+                <form asp-action="AgregarCarrito" method="post" class="d-flex align-items-center flex-wrap gap-2">
+                    <input type="hidden" name="idProducto" value="@p.IdProducto" />
+                    <input class="qty-input" type="number" name="cantidad" value="1" min="1" max="@p.Stock" />
+                    <button class="btn-agregar flex-fill" type="submit">+ Agregar</button>
+                </form>
+                <small class="text-muted">Stock disponible: @p.Stock</small>
+            </div>
+        </div>
+    }
+</div>
+
+<a href="/Tienda/Carrito" class="carrito-btn">🛒 Ver carrito</a>
